@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking Pengiriman - Sistem Pemesanan Bahan Ajar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <button class="menu-toggle" id="menuToggle" style="display: none;">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>PBA UT</h2>
+                <p>Pemesanan Bahan Ajar</p>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="informasi-bahan-ajar.html" class="nav-link">
+                        <i class="fas fa-book"></i>
+                        <span>Informasi Bahan Ajar</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="tracking.html" class="nav-link active">
+                        <i class="fas fa-truck"></i>
+                        <span>Tracking Pengiriman</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <ul class="sub-menu">
+                        <li><a href="monitoring-progress.html" class="nav-link sub-link">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Monitoring Progress DO</span>
+                        </a></li>
+                        <li><a href="stok.html" class="nav-link sub-link">
+                            <i class="fas fa-list"></i>
+                            <span>Rekap Bahan Ajar</span>
+                        </a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="histori-transaksi.html" class="nav-link">
+                        <i class="fas fa-history"></i>
+                        <span>Histori Transaksi</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1 class="page-title">Tracking Pengiriman</h1>
+            </div>
+
+            <!-- Search Section -->
+            <div class="tracking-search">
+                <div class="search-container">
+                    <input type="text" id="doNumber" class="search-input" placeholder="Masukkan nomor Delivery Order...">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i> Cari
+                    </button>
+                </div>
+                <div id="errorMessage" class="error-message">
+                    Nomor Delivery Order tidak ditemukan!
+                </div>
+            </div>
+
+            <!-- Tracking Result -->
+            <div class="tracking-result" id="trackingResult">
+                <div class="result-header">
+                    <h2>Detail Pengiriman</h2>
+                    <p id="doNumberResult">DO-2023001234</p>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="tracking-summary">
+                    <div class="summary-card">
+                        <div class="summary-icon bg-blue">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="summary-content">
+                            <h4>Nama Mahasiswa</h4>
+                            <p id="receiverName">Rina Wulandari</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon bg-green">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="summary-content">
+                            <h4>Status Pengiriman</h4>
+                            <p id="status">Dalam Perjalanan</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon bg-orange">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <div class="summary-content">
+                            <h4>Ekspedisi</h4>
+                            <p id="expedition">JNE</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Information -->
+                <div class="tracking-details">
+                    <div class="detail-group">
+                        <h3>Informasi Pengiriman</h3>
+                        <div class="detail-row">
+                            <div class="detail-item">
+                                <label>Jenis Paket</label>
+                                <p id="package">0JKT01</p>
+                            </div>
+                            <div class="detail-item">
+                                <label>Tanggal Kirim</label>
+                                <p id="tanggalKirim">2025-08-25</p>
+                            </div>
+                            <div class="detail-item">
+                                <label>Total Pembayaran</label>
+                                <p id="totalPayment">Rp 180.000</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Section -->
+                <div class="progress-section">
+                    <h3>Progress Pengiriman</h3>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-line"></div>
+                            <div class="progress-fill" id="progressFill"></div>
+                            <div class="progress-steps">
+                                <div class="progress-step" id="step1">
+                                    <div class="step-icon" aria-hidden="true">
+                                        <i class="fas fa-store" title="Pengiriman"></i>
+                                    </div>
+                                    <div class="step-label" role="status" aria-label="Pengiriman">Pengiriman</div>
+                                    <div class="step-date" aria-hidden="true"></div>
+                                </div>
+                                <div class="progress-step" id="step2">
+                                    <div class="step-icon" aria-hidden="true">
+                                        <i class="fas fa-box" title="Dikemas"></i>
+                                    </div>
+                                    <div class="step-label" role="status" aria-label="Dikemas">Dikemas</div>
+                                    <div class="step-date" aria-hidden="true"></div>
+                                </div>
+                                <div class="progress-step" id="step3">
+                                    <div class="step-icon" aria-hidden="true">
+                                        <i class="fas fa-truck" title="Dalam Perjalanan"></i>
+                                    </div>
+                                    <div class="step-label" role="status" aria-label="Dalam Perjalanan">Dalam Perjalanan</div>
+                                    <div class="step-date" aria-hidden="true"></div>
+                                </div>
+                                <div class="progress-step" id="step4">
+                                    <div class="step-icon" aria-hidden="true">
+                                        <i class="fas fa-check-circle" title="Diterima"></i>
+                                    </div>
+                                    <div class="step-label" role="status" aria-label="Diterima">Diterima</div>
+                                    <div class="step-date" aria-hidden="true"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Section -->
+                <div class="timeline-section">
+                    <h3>Riwayat Perjalanan</h3>
+                    <div id="timelineItems">
+                        <!-- Timeline items will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div class="notification-container"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/tracking.js"></script>
+    <script>
+        // Add mobile menu toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const sidebar = document.getElementById('sidebar');
+            
+            if (menuToggle && sidebar) {
+                menuToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+                
+                // Close sidebar when clicking outside on mobile
+                document.addEventListener('click', function(event) {
+                    const isClickInsideSidebar = sidebar.contains(event.target);
+                    const isClickOnMenuToggle = menuToggle.contains(event.target);
+                    
+                    if (!isClickInsideSidebar && !isClickOnMenuToggle && 
+                        window.innerWidth <= 767 && sidebar.classList.contains('active')) {
+                        sidebar.classList.remove('active');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

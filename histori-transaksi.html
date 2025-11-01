@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histori Transaksi - Sistem Pemesanan Bahan Ajar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <button class="menu-toggle" id="menuToggle" style="display: none;">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>PBA UT</h2>
+                <p>Pemesanan Bahan Ajar</p>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="informasi-bahan-ajar.html" class="nav-link">
+                        <i class="fas fa-book"></i>
+                        <span>Informasi Bahan Ajar</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="tracking.html" class="nav-link">
+                        <i class="fas fa-truck"></i>
+                        <span>Tracking Pengiriman</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <ul class="sub-menu">
+                        <li><a href="monitoring-progress.html" class="nav-link sub-link">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Monitoring Progress DO</span>
+                        </a></li>
+                        <li><a href="stok.html" class="nav-link sub-link">
+                            <i class="fas fa-list"></i>
+                            <span>Rekap Bahan Ajar</span>
+                        </a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="histori-transaksi.html" class="nav-link active">
+                        <i class="fas fa-history"></i>
+                        <span>Histori Transaksi</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1 class="page-title">Histori Transaksi Bahan Ajar</h1>
+            </div>
+
+            <div class="controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Cari nomor DO atau nama penerima...">
+                </div>
+                
+                <div class="filters">
+                    <select class="filter-select" id="statusFilter">
+                        <option value="">Semua Status</option>
+                        <option value="Selesai Antar">Selesai Antar</option>
+                        <option value="Dalam Perjalanan">Dalam Perjalanan</option>
+                        <option value="Dikirim">Dikirim</option>
+                    </select>
+                    
+                    <select class="filter-select" id="expeditionFilter">
+                        <option value="">Semua Ekspedisi</option>
+                        <option value="JNE">JNE</option>
+                        <option value="Pos Indonesia">Pos Indonesia</option>
+                        <option value="J&T">J&T</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <h3 class="table-title">
+                    <span>Histori Transaksi</span>
+                </h3>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>DO Number</th>
+                                <th>Nama Penerima</th>
+                                <th>Ekspedisi</th>
+                                <th>Status</th>
+                                <th>Tanggal Kirim</th>
+                                <th>Total Pembayaran</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transaksiTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/histori-transaksi.js"></script>
+    <script>
+        // Add mobile menu toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const sidebar = document.getElementById('sidebar');
+            
+            if (menuToggle && sidebar) {
+                menuToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+                
+                // Close sidebar when clicking outside on mobile
+                document.addEventListener('click', function(event) {
+                    const isClickInsideSidebar = sidebar.contains(event.target);
+                    const isClickOnMenuToggle = menuToggle.contains(event.target);
+                    
+                    if (!isClickInsideSidebar && !isClickOnMenuToggle && 
+                        window.innerWidth <= 767 && sidebar.classList.contains('active')) {
+                        sidebar.classList.remove('active');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

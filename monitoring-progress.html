@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring Progress DO - Sistem Pemesanan Bahan Ajar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <button class="menu-toggle" id="menuToggle" style="display: none;">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>PBA UT</h2>
+                <p>Pemesanan Bahan Ajar</p>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="informasi-bahan-ajar.html" class="nav-link">
+                        <i class="fas fa-book"></i>
+                        <span>Informasi Bahan Ajar</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="tracking.html" class="nav-link">
+                        <i class="fas fa-truck"></i>
+                        <span>Tracking Pengiriman</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <ul class="sub-menu">
+                        <li><a href="monitoring-progress.html" class="nav-link active sub-link">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Monitoring Progress DO</span>
+                        </a></li>
+                        <li><a href="stok.html" class="nav-link sub-link">
+                            <i class="fas fa-list"></i>
+                            <span>Rekap Bahan Ajar</span>
+                        </a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="histori-transaksi.html" class="nav-link">
+                        <i class="fas fa-history"></i>
+                        <span>Histori Transaksi</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1 class="page-title">Monitoring Progress DO Bahan Ajar</h1>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon bg-blue">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalPengiriman"></h3>
+                        <p>Total Pengiriman</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-green">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="selesaiKirim">0</h3>
+                        <p>Selesai Dikirim</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-orange">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="dalamPerjalanan">0</h3>
+                        <p>Dalam Perjalanan</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-red">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="tertunda">0</h3>
+                        <p>Tertunda</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <h3 class="table-title">
+                    <span>Progress Pengiriman Terkini</span>
+                </h3>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>DO Number</th>
+                                <th>Nama Penerima</th>
+                                <th>Ekspedisi</th>
+                                <th>Status</th>
+                                <th>Progress</th>
+                                <th>Tanggal Kirim</th>
+                            </tr>
+                        </thead>
+                        <tbody id="progressTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/monitoring-progress.js"></script>
+    <script>
+        // Add mobile menu toggle functionality
+
+    </script>
+</body>
+</html>

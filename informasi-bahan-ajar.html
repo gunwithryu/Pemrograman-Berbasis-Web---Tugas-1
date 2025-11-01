@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informasi Bahan Ajar - Sistem Pemesanan Bahan Ajar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <button class="menu-toggle" id="menuToggle" style="display: none;">
+        <i class="fas fa-bars"></i>
+    </button>
+    
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>PBA UT</h2>
+                <p>Pemesanan Bahan Ajar</p>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="informasi-bahan-ajar.html" class="nav-link active">
+                        <i class="fas fa-book"></i>
+                        <span>Informasi Bahan Ajar</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="tracking.html" class="nav-link">
+                        <i class="fas fa-truck"></i>
+                        <span>Tracking Pengiriman</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <ul class="sub-menu">
+                        <li><a href="monitoring-progress.html" class="nav-link sub-link">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Monitoring Progress DO</span>
+                        </a></li>
+                        <li><a href="stok.html" class="nav-link sub-link">
+                            <i class="fas fa-list"></i>
+                            <span>Rekap Bahan Ajar</span>
+                        </a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="histori-transaksi.html" class="nav-link">
+                        <i class="fas fa-history"></i>
+                        <span>Histori Transaksi</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1 class="page-title">Informasi Bahan Ajar</h1>
+            </div>
+
+            <div class="table-container">
+                <h3 class="table-title">
+                    <span>Daftar Bahan Ajar Tersedia</span>
+                    <button class="btn btn-primary" id="btnTambahBahanAjar">
+                        <i class="fas fa-plus"></i> Tambah Bahan Ajar
+                    </button>
+                </h3>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Gambar</th>
+                                <th>Kode Barang</th>
+                                <th>Nama Barang</th>
+                                <th>Jenis Barang</th>
+                                <th>Edisi</th>
+                                <th>Stok</th>
+                                <th>Level Stok</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bahanAjarTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Delete Confirmation -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h2>Konfirmasi Hapus</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Apakah Anda yakin ingin menghapus bahan ajar ini?</p>
+                <p class="delete-item-name"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" id="btnBatalHapus">Batal</button>
+                <button type="button" class="btn btn-danger" id="btnKonfirmasiHapus">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tambah/Edit Bahan Ajar -->
+    <div class="modal" id="bahanAjarModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Tambah Bahan Ajar</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="bahanAjarForm">
+                    <input type="hidden" id="editMode" value="add">
+                    <div class="form-group">
+                        <label for="kodeLokasi">Kode Lokasi</label>
+                        <input type="text" id="kodeLokasi" required placeholder="Masukkan kode lokasi">
+                    </div>
+                    <div class="form-group">
+                        <label for="kodeBarang">Kode Barang</label>
+                        <input type="text" id="kodeBarang" required placeholder="Masukkan kode barang">
+                    </div>
+                    <div class="form-group">
+                        <label for="namaBarang">Nama Barang</label>
+                        <input type="text" id="namaBarang" required placeholder="Masukkan nama barang">
+                    </div>
+                    <div class="form-group">
+                        <label for="jenisBarang">Jenis Barang</label>
+                        <select id="jenisBarang" required>
+                            <option value="">Pilih jenis barang</option>
+                            <option value="BMP">BMP</option>
+                            <option value="Non-BMP">Non-BMP</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edisi">Edisi</label>
+                        <input type="number" id="edisi" required min="1" placeholder="Masukkan edisi">
+                    </div>
+                    <div class="form-group">
+                        <label for="stok">Stok</label>
+                        <input type="number" id="stok" required min="0" placeholder="Masukkan jumlah stok">
+                    </div>
+                    <div class="form-group">
+                        <label for="cover">Upload Gambar Cover</label>
+                        <div class="upload-container">
+                            <input type="file" id="cover" accept="image/*" class="file-input">
+                            <label for="cover" class="upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Pilih gambar...</span>
+                            </label>
+                        </div>
+                        <div id="imagePreview" class="image-preview">
+                            <img src="" alt="Preview" style="display: none;">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" id="btnBatal">Batal</button>
+                <button type="button" class="btn btn-primary" id="btnSimpan">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div class="notification-container"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/informasi-bahan-ajar.js"></script>
+    <script>
+        // Add mobile menu toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const sidebar = document.getElementById('sidebar');
+            
+            if (menuToggle && sidebar) {
+                menuToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+                
+                // Close sidebar when clicking outside on mobile
+                document.addEventListener('click', function(event) {
+                    const isClickInsideSidebar = sidebar.contains(event.target);
+                    const isClickOnMenuToggle = menuToggle.contains(event.target);
+                    
+                    if (!isClickInsideSidebar && !isClickOnMenuToggle && 
+                        window.innerWidth <= 767 && sidebar.classList.contains('active')) {
+                        sidebar.classList.remove('active');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

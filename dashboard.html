@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistem Pemesanan Bahan Ajar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>PBA UT</h2>
+                <p>Pemesanan Bahan Ajar</p>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link active">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="informasi-bahan-ajar.html" class="nav-link">
+                        <i class="fas fa-book"></i>
+                        <span>Informasi Bahan Ajar</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="tracking.html" class="nav-link">
+                        <i class="fas fa-truck"></i>
+                        <span>Tracking Pengiriman</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <ul class="sub-menu">
+                        <li><a href="monitoring-progress.html" class="nav-link sub-link">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Monitoring Progress DO</span>
+                        </a></li>
+                        <li><a href="stok.html" class="nav-link sub-link">
+                            <i class="fas fa-list"></i>
+                            <span>Rekap Bahan Ajar</span>
+                        </a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="histori-transaksi.html" class="nav-link">
+                        <i class="fas fa-history"></i>
+                        <span>Histori Transaksi</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1 class="greeting"> anjay <span id="userName">User</span></h1>
+                <div class="user-info">
+                    <div class="user-avatar" id="userInitial">U</div>
+                </div>
+            </div>
+
+            <!-- Statistik Cards -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon bg-blue">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalBahanAjar">0</h3>
+                        <p>Total Bahan Ajar</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-green">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="pengirimanAktif">0</h3>
+                        <p>Pengiriman Aktif</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-orange">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="progressRata">0%</h3>
+                        <p>Rata-rata Progress</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-red">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="stokRendah">0</h3>
+                        <p>Stok Rendah</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simple Tables Section -->
+            <div class="table-container">
+                <h3 class="table-title">
+                    <span>Rekap Bahan Ajar</span>
+                </h3>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kode Barang</th>
+                                <th>Nama Barang</th>
+                                <th>Stok</th>
+                                <th>Jenis Barang</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bahanAjarTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
